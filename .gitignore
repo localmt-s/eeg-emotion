@@ -1,0 +1,17 @@
+# uv
+.venv/
+
+# 数据
+data/processed/
+
+# 实验输出
+experiments/runs/
+results/figures/
+
+# Jupyter 检查点
+.ipynb_checkpoints/
+
+# 系统
+__pycache__/
+*.pyc
+.DS_Store

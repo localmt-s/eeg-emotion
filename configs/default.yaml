@@ -1,0 +1,19 @@
+# 默认实验配置
+# data_path: 指向外部硬盘的原始 EEG 数据
+data_path: "D:/EEG_datasets"
+processed_dir: "data/processed"
+experiment_dir: "experiments/runs"
+
+# 预处理参数
+preprocessing:
+  low_freq: 0.5
+  high_freq: 45.0
+  sampling_rate: 128
+  epoch_duration: 4.0
+
+# 训练参数
+training:
+  batch_size: 32
+  learning_rate: 0.001
+  epochs: 100
+  device: "cuda"
