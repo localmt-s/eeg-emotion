@@ -1,0 +1,46 @@
+data:
+  data_dir: "E:/Datasets/DEAP_mat"
+  dataset: "deap"
+  target: "arousal"
+  n_channels: 32
+  n_classes: 2
+  threshold: 5.0
+  remove_baseline: true
+  num_workers: 0
+  balanced: false
+
+augmentation:
+  window_size: 0
+  stride: 0
+  mixup_alpha: 0.0
+  noise_std: 0.0
+
+curriculum:
+  mode: "band"
+  band_order: "low_to_high"
+  sr: 128
+  n_fft: 128
+  hop_length: 64
+  n_stages: 5
+
+model:
+  type: "mamba"
+  d_model: 256
+  d_state: 16
+  d_conv: 4
+  expand: 2
+  n_layers: 4
+  dropout: 0.4
+  use_channel_attn: false
+
+training:
+  batch_size: 32
+  lr: 0.0003
+  weight_decay: 0.0001
+  epochs_per_stage: 20
+  schedule_type: "step"
+  device: "cuda"
+  log_interval: 5
+  label_smoothing: 0.0
+  save_dir: "experiments/runs/spectral_curriculum"
+  feature_type: "stft"

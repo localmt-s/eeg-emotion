@@ -1,0 +1,58 @@
+data:
+  data_dir: "E:/Datasets/SEED/Preprocessed_EEG"
+  dataset: "seed"
+  target: "emotion"
+  n_channels: 62
+  n_classes: 3
+  threshold: 5.0
+  remove_baseline: true
+  num_workers: 0
+  balanced: false
+
+augmentation:
+  window_size: 0
+  stride: 0
+  mixup_alpha: 0.0
+  noise_std: 0.0
+
+curriculum:
+  mode: "band"
+  band_order: "high_to_low"
+  sr: 200
+  n_fft: 256
+  hop_length: 128
+  n_stages: 1
+
+model:
+  type: "mamba"
+  d_model: 256
+  d_state: 16
+  d_conv: 4
+  expand: 2
+  n_layers: 4
+  dropout: 0.4
+  use_channel_attn: false
+
+training:
+  batch_size: 16
+  lr: 0.0003
+  weight_decay: 0.0001
+  epochs_per_stage: 100
+  schedule_type: "step"
+  device: "cuda"
+  log_interval: 5
+  label_smoothing: 0.0
+  save_dir: "experiments/runs/state_matrix"
+  feature_type: "stft"
+
+state:
+  enabled: true
+  n_states: 4
+  temperature: 1.0
+  hard: false
+  per_timestep: true
+  proj_dim: 0
+  shared_hidden: 128
+  reg_entropy: 0.0
+  reg_diversity: 0.0
+  reg_load_balance: 0.0
