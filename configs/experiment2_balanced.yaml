@@ -1,0 +1,32 @@
+data:
+  data_dir: "E:/Datasets/DEAP_mat"
+  target: "arousal"
+  threshold: 5.0
+  remove_baseline: true
+  num_workers: 0
+  balanced: true
+
+curriculum:
+  mode: "band"
+  sr: 128
+  n_fft: 128
+  hop_length: 64
+  n_stages: 5
+
+mamba:
+  d_model: 256
+  d_state: 16
+  d_conv: 4
+  expand: 2
+  n_layers: 4
+  dropout: 0.3
+
+training:
+  batch_size: 32
+  lr: 0.001
+  weight_decay: 0.0001
+  epochs_per_stage: 20
+  schedule_type: "step"
+  device: "cuda"
+  log_interval: 5
+  save_dir: "experiments/runs/balanced_curriculum"
